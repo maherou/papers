@@ -202,7 +202,7 @@ h2 {
 .pub__body .pub__doi { font-family: var(--font-ui); font-size: 0.85rem; margin: 0; }
 .pub__body .pub__doi + .pub__doi { margin-top: 0.25rem; }
 .pub__body .pub__meta cite { font-style: italic; }
-.pub__related-title {
+.pub__body .pub__related-title {
   font-family: var(--font-ui);
   font-size: 0.75rem;
   font-weight: 600;
@@ -215,6 +215,10 @@ h2 {
 .pub__related li { margin: 0 0 0.35rem; }
 .pub__related span { color: var(--color-muted); }
 .pub__related span::before { content: "· "; }
+
+.all-papers { margin: 1.5rem 0 0; font-family: var(--font-ui); font-size: 0.9rem; font-weight: 600; }
+.all-papers a { text-decoration: none; }
+.all-papers a:hover { text-decoration: underline; }
 
 .site-footer { font-family: var(--font-ui); font-size: 0.8rem; line-height: 1.5; color: var(--color-muted); padding-bottom: 2.5rem; }
 .site-footer p { margin: 0; }

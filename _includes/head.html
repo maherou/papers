@@ -6,7 +6,12 @@
 {% seo title=false description=false %}
 <meta name="description" content="{{ page.description | default: site.description | strip_html | truncate: 160 }}">
 <meta property="og:description" content="{{ page.description | default: site.description | strip_html | truncate: 160 }}">
-<title>{% if page.html_title %}{{ page.html_title }}{% else %}{{ site.heading }} | {{ site.title }}{% endif %}</title>
+{% if page.collection == "papers" %}
+<!-- The cover is the picture in link previews. -->
+<meta property="og:image" content="{{ page.slug | prepend: '/assets/papers/' | append: '.jpg' | absolute_url }}">
+<meta property="og:image:alt" content="First page of {{ page.title | escape }}">
+{% endif %}
+<title>{% if page.html_title %}{{ page.html_title }}{% elsif page.title %}{{ page.title | escape }} | {{ site.title }}{% else %}{{ site.heading }} | {{ site.title }}{% endif %}</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
