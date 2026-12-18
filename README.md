@@ -21,6 +21,8 @@ _config.yml                 site title, intro text, and address
 
 ## Linking to one paper
 
+On the site, click **Copy link** at the bottom of any paper and paste the link wherever you need it.
+
 Every paper has its own page with all of its resources (paper, video, quiz, DOIs and related links) at `https://maherou.github.io/papers/<slug>/`, for example https://maherou.github.io/papers/a-better-lesson/. The slug is the paper's file name in `_papers/`, so renaming that file breaks links people already have.
 
 ## Adding a paper

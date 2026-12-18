@@ -216,6 +216,38 @@ h2 {
 .pub__related span { color: var(--color-muted); }
 .pub__related span::before { content: "· "; }
 
+.pub__body .pub__share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.6rem;
+  margin: 1.25rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-rule);
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+}
+.pub__share a { overflow-wrap: anywhere; }
+.pub__copy {
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--color-pine);
+  border-radius: var(--radius);
+  background: var(--color-pine);
+  color: var(--color-on-pine);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.pub__copy:hover { background: var(--color-pine-deep); }
+.pub__copy:focus-visible { outline: 2px solid var(--color-copper); outline-offset: 2px; }
+.pub__copied { /* for screen readers; the button itself says "Copied" */
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
 .all-papers { margin: 1.5rem 0 0; font-family: var(--font-ui); font-size: 0.9rem; font-weight: 600; }
 .all-papers a { text-decoration: none; }
 .all-papers a:hover { text-decoration: underline; }

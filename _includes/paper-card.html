@@ -41,5 +41,12 @@
     {% endif %}
     {% if paper.doi %}<p class="pub__doi">DOI: <a href="https://doi.org/{{ paper.doi }}">{{ paper.doi }}</a></p>{% endif %}
     {% if paper.video.doi %}<p class="pub__doi">Video DOI: <a href="https://doi.org/{{ paper.video.doi }}">{{ paper.video.doi }}</a></p>{% endif %}
+    {% assign share_url = paper.url | absolute_url %}
+    <p class="pub__share">
+      <span>Share everything for this paper:</span>
+      <a href="{{ share_url }}">{{ share_url | remove: "https://" }}</a>
+      <button type="button" class="pub__copy" data-url="{{ share_url }}" aria-label="Copy link to {{ paper.title | escape }}" hidden>Copy link</button>
+      <span class="pub__copied" role="status"></span>
+    </p>
   </div>
 </article>
