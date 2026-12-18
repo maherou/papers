@@ -6,7 +6,7 @@
 (function () {
   "use strict";
 
-  var PLAYER_VERSION = "0.1.3";
+  var PLAYER_VERSION = "0.1.4";
   var SUPPORTED_SCHEMA_VERSIONS = [1];
 
   var app = document.getElementById("app");
@@ -110,6 +110,18 @@
     return null;
   }
 
+  // A quiz at quizzes/<slug>/quiz.json on this site belongs to the paper page
+  // at <slug>/, so the footer goes back there instead of to the full list.
+  function linkToPaper(url) {
+    var site = new URL("../", location.href).href;
+    if (url.href.indexOf(site) !== 0) return;
+    var match = /^quizzes\/([\w-]+)\/quiz\.json$/.exec(url.href.slice(site.length));
+    if (!match) return;
+    var back = document.getElementById("back-link");
+    back.href = site + match[1] + "/";
+    back.textContent = "← Back to this paper";
+  }
+
   function load() {
     var param = new URLSearchParams(location.search).get("quiz");
     if (!param) {
@@ -132,6 +144,7 @@
         var problem = checkQuiz(data);
         if (problem) { showError(problem); return; }
         quiz = data;
+        linkToPaper(url);
         document.title = "Take the Challenge: " + quiz.paper.title;
         renderIntro();
       })
